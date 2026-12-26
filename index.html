@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dropheat: inoffizieller Planer für Fortnite-Cups</title>
+<meta name="description" content="Inoffizielles Fan-Projekt. Alle Fortnite-Karten für Battle Royale und Reload mit Kisten, Automaten und Loot-Chancen. Drops und Rotationen mit dem Team gleichzeitig einzeichnen.">
+<meta name="theme-color" content="#12151c">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%233f74d9'/%3E%3Cpath d='M12 4c4 0 7 2.5 7.5 6L16 9.5 12 9 8 9.5 4.5 10C5 6.5 8 4 12 4zM6 11.5l4.5 4V20h3v-4.5l4.5-4L12 14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="kopf">
+  <button type="button" id="glocke" class="rund" aria-label="Neuigkeiten"></button>
+  <h1>Dropheat</h1>
+  <button type="button" id="karten-knopf" aria-haspopup="dialog"></button>
+  <button type="button" id="projekt-knopf"></button>
+  <div id="team"></div>
+  <button type="button" id="entdecken" class="taste blau" aria-label="Entdecken"></button>
+  <button type="button" id="einladen" class="taste blau">Team einladen</button>
+  <button type="button" id="konto" class="taste"></button>
+</header>
+<main id="karte">
+  <canvas id="c" tabindex="0" aria-label="Fortnite-Karte. Ziehen verschiebt, Mausrad oder zwei Finger zoomen, Tippen zeigt den Loot an dieser Stelle."></canvas>
+  <div id="werkzeug" role="toolbar" aria-label="Zeichenwerkzeuge"></div>
+  <div id="optionen" hidden></div>
+  <div id="schau" hidden></div>
+  <div id="phasen" role="group" aria-label="Phase der Runde"></div>
+  <div id="zoom">
+    <button type="button" data-z="1.5" aria-label="Näher heran">+</button>
+    <button type="button" data-z="0.667" aria-label="Weiter weg">−</button>
+    <button type="button" data-z="0" aria-label="Ganze Karte zeigen"><svg viewBox="0 0 24 24"><path d="M2 2h8v4H6v4H2zM14 2h8v8h-4V6h-4zM2 14h4v4h4v4H2zM18 14h4v8h-8v-4h4z"/></svg></button>
+  </div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<aside id="tafel">
+  <button type="button" id="griff" aria-expanded="false" aria-controls="inhalt" aria-label="Tafel auf- und zuklappen"></button>
+  <nav role="tablist" aria-label="Bereiche">
+    <button type="button" role="tab" id="t-ebenen" aria-controls="ebenen">Karte</button>
+    <button type="button" role="tab" id="t-spot" aria-controls="spot">Spot</button>
+    <button type="button" role="tab" id="t-loot" aria-controls="loot">Loot</button>
+    <button type="button" role="tab" id="t-projekt" aria-controls="projekt">Projekt</button>
+  </nav>
+  <div id="inhalt">
+    <section role="tabpanel" id="ebenen" aria-labelledby="t-ebenen"></section>
+    <section role="tabpanel" id="spot" aria-labelledby="t-spot"></section>
+    <section role="tabpanel" id="loot" aria-labelledby="t-loot"></section>
+    <section role="tabpanel" id="projekt" aria-labelledby="t-projekt"></section>
+  </div>
+</aside>
+<dialog id="dlg" aria-labelledby="dlg-titel"></dialog>
+<noscript>Diese Karte braucht JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
